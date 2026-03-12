@@ -110,7 +110,10 @@ const Experience = () => {
                 />
 
                 {/* Card */}
-                <div className="group bg-white/[0.03] border border-white/8 hover:border-sky-500/25 backdrop-blur-xl rounded-2xl p-6 transition-all duration-400 hover:shadow-[0_0_40px_-12px_rgba(56,189,248,0.2)]">
+                <div
+                  data-tilt
+                  className="group bg-white/[0.03] border border-white/8 hover:border-sky-500/25 backdrop-blur-xl rounded-2xl p-6 transition-all duration-400 hover:shadow-[0_0_40px_-12px_rgba(56,189,248,0.2)]"
+                >
                   {/* ── Card Top Row ── */}
                   <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 mb-5">
                     <div className="flex items-start gap-3">

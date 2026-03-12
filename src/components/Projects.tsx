@@ -136,6 +136,7 @@ const Projects = () => {
               transition={{ duration: 0.65, delay: index * 0.1 }}
               viewport={{ once: true }}
               whileHover={{ y: -8 }}
+              data-tilt
               className={`group relative bg-white/[0.03] border border-white/8 backdrop-blur-xl rounded-2xl overflow-hidden flex flex-col transition-all duration-400 ${project.accentBorder} ${project.accentShadow}`}
             >
               {/* ── Banner ── */}

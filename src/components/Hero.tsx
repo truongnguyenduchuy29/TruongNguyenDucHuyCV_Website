@@ -136,6 +136,7 @@ const Hero = () => {
           >
             <motion.button
               onClick={scrollToProjects}
+              data-magnetic
               whileHover={{
                 y: -3,
                 boxShadow: '0 0 35px -5px rgba(56,189,248,0.6)',

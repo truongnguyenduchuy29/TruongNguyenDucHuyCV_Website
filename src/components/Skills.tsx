@@ -135,6 +135,7 @@ const Skills = () => {
               transition={{ duration: 0.65, delay: i * 0.12 }}
               viewport={{ once: true }}
               whileHover={{ y: -6 }}
+              data-tilt
               className={`group relative bg-white/[0.03] border border-white/8 backdrop-blur-xl rounded-2xl p-6 transition-all duration-400 ${group.borderHover}`}
               style={{
                 boxShadow: `0 0 0 0 ${group.glowColor}`,
