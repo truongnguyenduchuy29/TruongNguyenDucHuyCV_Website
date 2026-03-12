@@ -15,26 +15,34 @@ const AIProjects = () => {
     {
       id: 1,
       title: 'AI Marketing Campaign - Tech Product Launch',
-      thumbnail: 'https://images.unsplash.com/photo-1611339555312-e607c90352fd?q=80&w=800&auto=format&fit=crop',
-      videoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4',
+      thumbnail:
+        'https://images.unsplash.com/photo-1611339555312-e607c90352fd?q=80&w=800&auto=format&fit=crop',
+      videoUrl:
+        'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4',
     },
     {
       id: 2,
       title: 'Automated Social Media Content Generation',
-      thumbnail: 'https://images.unsplash.com/photo-1633356122544-f134324ef6db?q=80&w=800&auto=format&fit=crop',
-      videoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4',
+      thumbnail:
+        'https://images.unsplash.com/photo-1633356122544-f134324ef6db?q=80&w=800&auto=format&fit=crop',
+      videoUrl:
+        'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4',
     },
     {
       id: 3,
       title: 'AI-Powered Brand Storytelling Video',
-      thumbnail: 'https://images.unsplash.com/photo-1656576235607-f762f9c47a1a?q=80&w=800&auto=format&fit=crop',
-      videoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4',
+      thumbnail:
+        'https://images.unsplash.com/photo-1656576235607-f762f9c47a1a?q=80&w=800&auto=format&fit=crop',
+      videoUrl:
+        'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4',
     },
     {
       id: 4,
       title: 'Dynamic AI Video Editing & Montage',
-      thumbnail: 'https://images.unsplash.com/photo-1516534775068-bb57100d4f10?q=80&w=800&auto=format&fit=crop',
-      videoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4',
+      thumbnail:
+        'https://images.unsplash.com/photo-1516534775068-bb57100d4f10?q=80&w=800&auto=format&fit=crop',
+      videoUrl:
+        'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4',
     },
   ];
 
@@ -70,7 +78,10 @@ const AIProjects = () => {
   };
 
   return (
-    <section id="ai-work" className="relative min-h-screen bg-slate-950 py-20 px-4 sm:px-6 lg:px-8 overflow-hidden">
+    <section
+      id="ai-work"
+      className="relative bg-slate-950 py-16 md:py-20 px-4 sm:px-6 lg:px-8 overflow-hidden scroll-mt-20"
+    >
       {/* Ambient Glowing Orbs */}
       <div className="absolute top-20 left-10 w-72 h-72 bg-purple-600/20 rounded-full blur-[120px] pointer-events-none"></div>
       <div className="absolute bottom-0 right-20 w-80 h-80 bg-fuchsia-600/15 rounded-full blur-[120px] pointer-events-none"></div>
@@ -85,7 +96,7 @@ const AIProjects = () => {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.6 }}
-              className="flex items-center justify-center min-h-[80vh]"
+              className="flex items-center justify-center min-h-[60vh]"
             >
               {/* Glowing Background Circle Behind Card */}
               <motion.div
@@ -99,34 +110,43 @@ const AIProjects = () => {
               {/* Massive Cover Card */}
               <motion.div
                 onClick={() => setIsGalleryOpen(true)}
-                className="relative max-w-4xl mx-auto bg-white/[0.02] border border-white/10 backdrop-blur-xl rounded-3xl p-12 text-center cursor-pointer group hover:border-purple-500/50 transition-all duration-500 hover:shadow-[0_0_50px_-10px_rgba(168,85,247,0.3)]"
+                className="relative max-w-4xl mx-auto bg-white/[0.02] border border-white/10 backdrop-blur-xl rounded-3xl p-8 text-center cursor-pointer group hover:border-purple-500/50 transition-all duration-500 hover:shadow-[0_0_50px_-10px_rgba(168,85,247,0.3)]"
                 whileHover={{ scale: 1.02 }}
                 transition={{ duration: 0.4 }}
               >
                 {/* Floating Icon with Glow */}
                 <motion.div
-                  className="flex justify-center mb-8"
+                  className="flex justify-center mb-6"
                   animate={{ y: [-10, 10, -10] }}
                   transition={{ duration: 3, repeat: Infinity }}
                 >
                   <motion.div
                     className="relative"
                     animate={{ rotate: 360 }}
-                    transition={{ duration: 20, repeat: Infinity, ease: 'linear' }}
+                    transition={{
+                      duration: 20,
+                      repeat: Infinity,
+                      ease: 'linear',
+                    }}
                   >
                     <div className="absolute inset-0 bg-gradient-to-r from-purple-500 to-fuchsia-500 rounded-full blur-lg opacity-30"></div>
-                    <Film size={120} className="text-purple-400 relative z-10" strokeWidth={1.5} />
+                    <Film
+                      size={80}
+                      className="text-purple-400 relative z-10"
+                      strokeWidth={1.5}
+                    />
                   </motion.div>
                 </motion.div>
 
                 {/* Main Title */}
-                <h2 className="text-5xl md:text-6xl font-bold text-white mb-6 bg-gradient-to-r from-purple-300 via-fuchsia-300 to-purple-300 bg-clip-text text-transparent">
+                <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-4 bg-gradient-to-r from-purple-300 via-fuchsia-300 to-purple-300 bg-clip-text text-transparent">
                   AI Content & Video Showcase
                 </h2>
 
                 {/* Subtitle */}
-                <p className="text-xl text-slate-300 mb-10 max-w-2xl mx-auto leading-relaxed">
-                  Click to explore automated marketing videos and AI-generated media. Discover the power of creative automation.
+                <p className="text-base md:text-lg text-slate-300 mb-8 max-w-2xl mx-auto leading-relaxed">
+                  Click to explore automated marketing videos and AI-generated
+                  media. Discover the power of creative automation.
                 </p>
 
                 {/* Call-to-Action Text */}
@@ -135,7 +155,9 @@ const AIProjects = () => {
                   animate={{ x: [0, 8, 0] }}
                   transition={{ duration: 2, repeat: Infinity }}
                 >
-                  <span className="text-lg font-semibold">Click to Explore</span>
+                  <span className="text-lg font-semibold">
+                    Click to Explore
+                  </span>
                   <Play size={20} fill="currentColor" />
                 </motion.div>
               </motion.div>
@@ -167,12 +189,12 @@ const AIProjects = () => {
                 initial={{ opacity: 0, y: -20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6 }}
-                className="mb-12"
+                className="mb-8"
               >
-                <h2 className="text-4xl md:text-5xl font-bold text-white mb-3">
+                <h2 className="text-3xl md:text-4xl font-bold text-white mb-2">
                   AI Video Projects
                 </h2>
-                <div className="h-1 w-20 bg-gradient-to-r from-purple-500 to-fuchsia-500 rounded-full"></div>
+                <div className="h-1 w-16 bg-gradient-to-r from-purple-500 to-fuchsia-500 rounded-full"></div>
               </motion.div>
 
               {/* Video Grid */}

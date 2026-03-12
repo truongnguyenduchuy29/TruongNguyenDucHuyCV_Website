@@ -65,7 +65,10 @@ const Projects = () => {
   };
 
   return (
-    <section id="projects" className="relative py-32 overflow-hidden bg-slate-950">
+    <section
+      id="projects"
+      className="relative py-16 md:py-20 overflow-hidden bg-slate-950 scroll-mt-20"
+    >
       {/* Ambient Glowing Orbs */}
       <div className="absolute top-1/4 left-0 w-96 h-96 bg-blue-500/10 rounded-full blur-[120px] pointer-events-none -translate-x-1/2"></div>
       <div className="absolute bottom-1/4 right-0 w-96 h-96 bg-sky-500/10 rounded-full blur-[120px] pointer-events-none translate-x-1/2"></div>
@@ -77,16 +80,15 @@ const Projects = () => {
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7 }}
           viewport={{ once: true }}
-          className="text-center mb-24"
+          className="text-center mb-10"
         >
-          <h2 className="text-5xl md:text-6xl lg:text-7xl font-black tracking-tighter">
-            <span className="text-slate-50">Featured</span>
-            {' '}
+          <h2 className="text-3xl md:text-4xl lg:text-5xl font-black tracking-tighter">
+            <span className="text-slate-50">Featured</span>{' '}
             <span className="bg-clip-text text-transparent bg-gradient-to-r from-sky-400 via-cyan-300 to-sky-400">
               Projects
             </span>
           </h2>
-          <p className="text-lg text-slate-400 mt-6 tracking-wide font-medium">
+          <p className="text-base md:text-lg text-slate-400 mt-2 tracking-wide font-medium">
             Crafted with modern web technologies and best practices
           </p>
         </motion.div>
@@ -97,7 +99,7 @@ const Projects = () => {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true }}
-          className="grid grid-cols-1 lg:grid-cols-3 gap-8"
+          className="grid grid-cols-1 lg:grid-cols-3 gap-6"
         >
           {projects.map((project, index) => (
             <motion.div
@@ -113,7 +115,7 @@ const Projects = () => {
               <div className="relative bg-white/[0.03] border border-white/10 backdrop-blur-xl rounded-3xl overflow-hidden flex flex-col transition-all duration-500 group-hover:border-sky-500/30 group-hover:shadow-[0_0_40px_-10px_rgba(56,189,248,0.15)]">
                 {/* Gradient Background */}
                 <motion.div
-                  className={`relative h-64 bg-gradient-to-br ${project.gradient} overflow-hidden flex items-center justify-center`}
+                  className={`relative h-44 bg-gradient-to-br ${project.gradient} overflow-hidden flex items-center justify-center`}
                   whileHover={{ scale: 1.05 }}
                   transition={{ duration: 0.7 }}
                 >
@@ -125,9 +127,9 @@ const Projects = () => {
                 </motion.div>
 
                 {/* Card Body */}
-                <div className="p-7 flex flex-col flex-grow">
+                <div className="p-5 flex flex-col flex-grow">
                   {/* Title */}
-                  <h3 className="text-2xl font-bold text-slate-100 mb-3 group-hover:text-sky-300 transition-colors">
+                  <h3 className="text-xl font-bold text-slate-100 mb-2 group-hover:text-sky-300 transition-colors">
                     {project.title}
                   </h3>
 
@@ -161,8 +163,13 @@ const Projects = () => {
                         transition={{ delay: featureIndex * 0.05 }}
                         className="flex items-start gap-3"
                       >
-                        <ChevronRight size={18} className="text-sky-400 flex-shrink-0 mt-0.5" />
-                        <span className="text-slate-300 text-sm">{feature}</span>
+                        <ChevronRight
+                          size={18}
+                          className="text-sky-400 flex-shrink-0 mt-0.5"
+                        />
+                        <span className="text-slate-300 text-sm">
+                          {feature}
+                        </span>
                       </motion.div>
                     ))}
                   </div>

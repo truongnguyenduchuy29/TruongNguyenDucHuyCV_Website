@@ -9,28 +9,32 @@ const Contact = () => {
       id: 'gmail',
       icon: SiGmail,
       href: 'mailto:truongnguyenduchuy29@gmail.com',
-      hoverColor: 'hover:border-red-500/50 hover:shadow-[0_0_40px_-10px_rgba(239,68,68,0.3)]',
+      hoverColor:
+        'hover:border-red-500/50 hover:shadow-[0_0_40px_-10px_rgba(239,68,68,0.3)]',
       iconColor: 'text-red-400 group-hover:text-red-500',
     },
     {
       id: 'zalo',
       icon: TbMessageCircle,
       href: 'https://zalo.me/0334023662',
-      hoverColor: 'hover:border-blue-400/50 hover:shadow-[0_0_40px_-10px_rgba(96,165,250,0.3)]',
+      hoverColor:
+        'hover:border-blue-400/50 hover:shadow-[0_0_40px_-10px_rgba(96,165,250,0.3)]',
       iconColor: 'text-blue-400 group-hover:text-blue-500',
     },
     {
       id: 'facebook',
       icon: FaFacebook,
       href: 'https://www.facebook.com/duchuy2909',
-      hoverColor: 'hover:border-blue-600/50 hover:shadow-[0_0_40px_-10px_rgba(37,99,235,0.3)]',
+      hoverColor:
+        'hover:border-blue-600/50 hover:shadow-[0_0_40px_-10px_rgba(37,99,235,0.3)]',
       iconColor: 'text-blue-500 group-hover:text-blue-600',
     },
     {
       id: 'github',
       icon: FaGithub,
       href: 'https://github.com/truongnguyenduchuy29',
-      hoverColor: 'hover:border-white/50 hover:shadow-[0_0_40px_-10px_rgba(255,255,255,0.2)]',
+      hoverColor:
+        'hover:border-white/50 hover:shadow-[0_0_40px_-10px_rgba(255,255,255,0.2)]',
       iconColor: 'text-slate-300 group-hover:text-white',
     },
   ];
@@ -54,7 +58,10 @@ const Contact = () => {
   };
 
   return (
-    <section id="contact" className="relative min-h-screen bg-slate-950 py-24 px-4 sm:px-6 lg:px-8 overflow-hidden">
+    <section
+      id="contact"
+      className="relative bg-slate-950 py-16 md:py-20 px-4 sm:px-6 lg:px-8 overflow-hidden scroll-mt-20"
+    >
       {/* Ambient Glowing Orb */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-sky-500/10 rounded-full blur-[150px] pointer-events-none"></div>
 
@@ -65,13 +72,17 @@ const Contact = () => {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true }}
-          className="text-center mb-20"
+          className="text-center mb-10"
         >
-          <h2 className="text-5xl lg:text-6xl font-extrabold text-slate-50 mb-4">
-            Let's Work <span className="bg-gradient-to-r from-sky-400 to-cyan-300 bg-clip-text text-transparent">Together</span>
+          <h2 className="text-3xl md:text-4xl lg:text-5xl font-extrabold text-slate-50 mb-2">
+            Let's Work{' '}
+            <span className="bg-gradient-to-r from-sky-400 to-cyan-300 bg-clip-text text-transparent">
+              Together
+            </span>
           </h2>
-          <p className="text-slate-400 text-lg mt-4 max-w-2xl mx-auto">
-            Ready to collaborate? Reach out to me directly via any of these platforms.
+          <p className="text-slate-400 text-base md:text-lg mt-2 max-w-2xl mx-auto">
+            Ready to collaborate? Reach out to me directly via any of these
+            platforms.
           </p>
         </motion.div>
 
@@ -94,14 +105,14 @@ const Contact = () => {
                 custom={index}
                 variants={cardVariants}
                 whileHover={{ y: -8 }}
-                className={`group relative bg-white/[0.02] border border-white/10 backdrop-blur-xl rounded-3xl p-8 flex flex-col items-center text-center justify-center aspect-square transition-all duration-500 overflow-hidden ${method.hoverColor}`}
+                className={`group relative bg-white/[0.02] border border-white/10 backdrop-blur-xl rounded-3xl p-6 flex flex-col items-center text-center justify-center aspect-square transition-all duration-500 overflow-hidden ${method.hoverColor}`}
               >
                 {/* Card Glow Effect */}
                 <div className="absolute inset-0 bg-gradient-to-br from-sky-500/20 to-cyan-500/10 rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 blur-xl -z-10"></div>
 
                 {/* Icon Only */}
                 <motion.div
-                  className={`${method.iconColor} transition-all duration-300 text-6xl group-hover:scale-125`}
+                  className={`${method.iconColor} transition-all duration-300 text-4xl group-hover:scale-125`}
                 >
                   <IconComponent />
                 </motion.div>
@@ -123,9 +134,9 @@ const Contact = () => {
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.5 }}
           viewport={{ once: true }}
-          className="text-center mt-20"
+          className="text-center mt-10"
         >
-          <p className="text-slate-400 text-lg">
+          <p className="text-slate-400 text-base md:text-lg">
             Choose any platform above and let's start a conversation!
           </p>
         </motion.div>

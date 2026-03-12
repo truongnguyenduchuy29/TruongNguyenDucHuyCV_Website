@@ -1,11 +1,12 @@
 import { useState, useEffect, useMemo } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowRight, Download, Mail } from 'lucide-react';
+import { ArrowRight, Download, Mail, Code2 } from 'lucide-react';
+import { FaReact } from 'react-icons/fa';
 
 const Hero = () => {
   const roles = useMemo(
     () => ['FRONTEND DEVELOPER', 'IT SUPPORT', 'AI CONTENT CREATOR'],
-    []
+    [],
   );
   const [currentRole, setCurrentRole] = useState(0);
   const [displayText, setDisplayText] = useState('');
@@ -30,214 +31,228 @@ const Hero = () => {
           }
         }
       },
-      isDeleting ? 40 : 80
+      isDeleting ? 40 : 80,
     );
-
     return () => clearTimeout(timeout);
   }, [displayText, isDeleting, currentRole, roles]);
 
   const scrollToContact = () => {
-    const element = document.querySelector('#contact');
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
+    document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' });
   };
 
   const scrollToProjects = () => {
-    const element = document.querySelector('#projects');
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
+    document.querySelector('#projects')?.scrollIntoView({ behavior: 'smooth' });
   };
 
   const containerVariants = {
     hidden: { opacity: 0 },
     visible: {
       opacity: 1,
-      transition: {
-        staggerChildren: 0.12,
-        delayChildren: 0.1,
-      },
+      transition: { staggerChildren: 0.14, delayChildren: 0.15 },
     },
   };
 
   const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
+    hidden: { opacity: 0, y: 28 },
     visible: {
       opacity: 1,
       y: 0,
-      transition: { duration: 0.7 },
+      transition: { duration: 0.75, ease: 'easeOut' as const },
     },
   };
 
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-slate-950">
-      {/* Background Pattern Grid */}
-      <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px] pointer-events-none"></div>
-
-      {/* Large Ambient Glowing Orbs */}
-      <div className="absolute top-0 left-0 w-[500px] h-[500px] bg-sky-500/15 rounded-full blur-[120px] -translate-x-1/2 -translate-y-1/2 pointer-events-none animate-pulse"></div>
+      {/* ── Grid ── */}
       <div
-        className="absolute bottom-0 right-0 w-[500px] h-[500px] bg-purple-500/15 rounded-full blur-[120px] translate-x-1/2 translate-y-1/2 pointer-events-none animate-pulse"
-        style={{ animationDelay: '1s' }}
-      ></div>
-      <div className="absolute top-1/3 right-1/4 w-[400px] h-[400px] bg-cyan-500/10 rounded-full blur-[120px] pointer-events-none"></div>
+        className="absolute inset-0 opacity-20 pointer-events-none"
+        style={{
+          backgroundImage:
+            'linear-gradient(to right,#ffffff0f 1px,transparent 1px),linear-gradient(to bottom,#ffffff0f 1px,transparent 1px)',
+          backgroundSize: '24px 24px',
+        }}
+      />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="grid md:grid-cols-2 gap-16 lg:gap-20 items-center">
-          {/* LEFT COLUMN - Text Content */}
+      {/* ── Background Glowing Orbs ── */}
+      {/* Left orb – behind text */}
+      <div className="absolute top-1/2 left-0 -translate-y-1/2 w-[620px] h-[620px] bg-sky-500/15 rounded-full blur-[120px] pointer-events-none" />
+      {/* Right orb – behind image */}
+      <div className="absolute top-1/2 right-0 -translate-y-1/2 w-[580px] h-[580px] bg-blue-600/15 rounded-full blur-[120px] pointer-events-none" />
+      {/* Centre accent */}
+      <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[400px] h-[300px] bg-cyan-500/10 rounded-full blur-[100px] pointer-events-none" />
+
+      {/* ── Main Content ── */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 py-24">
+        <div className="grid md:grid-cols-2 gap-16 lg:gap-24 items-center">
+          {/* ════════════════════════════
+              LEFT COLUMN
+          ════════════════════════════ */}
           <motion.div
             variants={containerVariants}
             initial="hidden"
             animate="visible"
-            className="space-y-8"
           >
-            {/* Stunning Badge with Pulsing Dot */}
-            <motion.div
-              variants={itemVariants}
-              className="inline-flex items-center gap-2 bg-white/5 backdrop-blur-md border border-white/10 rounded-full px-4 py-1.5 hover:bg-white/10 transition-all duration-300 group"
-            >
-              <motion.div
-                animate={{ scale: [1, 1.2, 1] }}
-                transition={{ duration: 2, repeat: Infinity }}
-                className="w-2 h-2 bg-cyan-400 rounded-full"
-              ></motion.div>
-              <span className="text-sm font-medium text-sky-300">
+            {/* Badge */}
+            <motion.div variants={itemVariants} className="inline-flex">
+              <span className="inline-flex items-center gap-2 bg-white/5 border border-white/10 backdrop-blur-md px-4 py-1.5 rounded-full text-sm text-sky-300 font-medium">
+                {/* Pulsing dot */}
+                <span className="relative flex h-2 w-2">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-sky-400 opacity-75" />
+                  <span className="relative inline-flex rounded-full h-2 w-2 bg-sky-400" />
+                </span>
                 Welcome to my portfolio
               </span>
             </motion.div>
 
-            {/* Massive Bold Name with Gradient */}
-            <motion.div variants={itemVariants} className="space-y-2">
-              <h1 className="text-5xl md:text-6xl lg:text-7xl font-extrabold tracking-tighter leading-tight">
-                <span className="block text-slate-50">Truong Nguyen</span>
-                <span className="block bg-clip-text text-transparent bg-gradient-to-r from-sky-400 via-cyan-300 to-cyan-400">
-                  Duc Huy
-                </span>
-              </h1>
+            {/* Name */}
+            <motion.h1
+              variants={itemVariants}
+              className="text-6xl lg:text-7xl font-extrabold tracking-tighter leading-tight mt-6"
+            >
+              <span className="block text-slate-50">Truong Nguyen</span>
+              <span className="block bg-clip-text text-transparent bg-gradient-to-r from-sky-400 to-cyan-300">
+                Duc Huy
+              </span>
+            </motion.h1>
+
+            {/* Typing role */}
+            <motion.div
+              variants={itemVariants}
+              className="flex items-center gap-3 text-2xl mt-4 font-semibold text-slate-300"
+            >
+              <span>I'm a</span>
+              <span className="text-sky-400">
+                {displayText}
+                <motion.span
+                  animate={{ opacity: [1, 0, 1] }}
+                  transition={{ duration: 0.9, repeat: Infinity }}
+                >
+                  |
+                </motion.span>
+              </span>
             </motion.div>
 
-            {/* Typing Effect Roles */}
-            <motion.div variants={itemVariants} className="space-y-4">
-              <div className="flex items-baseline gap-4">
-                <span className="text-base md:text-lg font-semibold text-slate-300">
-                  I'm a
-                </span>
-                <div className="h-9 md:h-11 relative">
-                  <motion.p
-                    className="text-2xl md:text-3xl font-semibold text-cyan-400"
-                    key={currentRole}
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -10 }}
-                    transition={{ duration: 0.3 }}
-                  >
-                    {displayText}
-                    <motion.span
-                      animate={{ opacity: [1, 0] }}
-                      transition={{ duration: 0.7, repeat: Infinity }}
-                      className="ml-2"
-                    >
-                      |
-                    </motion.span>
-                  </motion.p>
-                </div>
-              </div>
-            </motion.div>
-
-            {/* Elegant Description */}
+            {/* Description */}
             <motion.p
               variants={itemVariants}
-              className="text-slate-400 text-lg leading-relaxed max-w-lg mt-6"
+              className="text-slate-400 text-lg max-w-lg leading-relaxed mt-6"
             >
               Building modern web applications, supporting enterprise systems,
               and creating amazing digital content with AI. Passionate about
               clean code and exceptional user experiences.
             </motion.p>
 
-            {/* Modern Action Buttons */}
+            {/* Buttons */}
             <motion.div
               variants={itemVariants}
-              className="flex flex-wrap gap-4 pt-6"
+              className="flex flex-wrap gap-4 mt-8 items-center"
             >
+              {/* View Projects */}
               <motion.button
                 onClick={scrollToProjects}
                 whileHover={{
-                  y: -3,
-                  boxShadow: '0 0 30px -5px rgba(56, 189, 248, 0.5)',
+                  y: -4,
+                  boxShadow: '0 0 30px -5px rgba(56,189,248,0.5)',
                 }}
-                whileTap={{ scale: 0.95 }}
-                className="bg-sky-500 text-white px-8 py-3 rounded-xl font-medium transition-all hover:bg-sky-400 flex items-center gap-2 shadow-lg"
+                whileTap={{ scale: 0.96 }}
+                className="bg-sky-500 text-white px-7 py-3 rounded-xl font-semibold transition-all hover:bg-sky-400 flex items-center gap-2"
               >
                 View Projects
-                <ArrowRight size={18} />
+                <ArrowRight size={17} />
               </motion.button>
 
+              {/* Download CV */}
               <motion.button
-                whileHover={{
-                  y: -3,
-                  backgroundColor: 'rgba(255, 255, 255, 0.1)',
-                }}
-                whileTap={{ scale: 0.95 }}
-                className="bg-white/5 border border-white/10 backdrop-blur-md text-white px-8 py-3 rounded-xl font-medium transition-all hover:bg-white/10 flex items-center gap-2"
+                whileHover={{ y: -4 }}
+                whileTap={{ scale: 0.96 }}
+                className="bg-white/5 border border-white/10 backdrop-blur-md text-slate-200 px-7 py-3 rounded-xl font-semibold transition-all hover:bg-white/10 hover:text-white flex items-center gap-2"
               >
-                <Download size={18} />
+                <Download size={17} />
                 Download CV
               </motion.button>
 
+              {/* Contact */}
               <motion.button
                 onClick={scrollToContact}
-                whileHover={{ y: -3 }}
-                whileTap={{ scale: 0.95 }}
-                className="text-slate-300 hover:text-cyan-400 px-8 py-3 rounded-xl font-medium transition-all flex items-center gap-2 group"
+                whileHover={{ y: -2 }}
+                whileTap={{ scale: 0.96 }}
+                className="text-slate-400 hover:text-sky-400 transition-colors font-medium flex items-center gap-2 ml-2"
               >
-                <Mail size={18} />
+                <Mail size={16} />
                 Contact
-                <ArrowRight
-                  size={18}
-                  className="group-hover:translate-x-1 transition-transform"
-                />
               </motion.button>
             </motion.div>
           </motion.div>
 
-          {/* RIGHT COLUMN - Premium Image Composition */}
+          {/* ════════════════════════════
+              RIGHT COLUMN
+          ════════════════════════════ */}
           <motion.div
-            initial={{ opacity: 0, x: 50 }}
+            initial={{ opacity: 0, x: 60 }}
             animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-            className="relative h-full flex items-center justify-center"
+            transition={{ duration: 0.9, delay: 0.25, ease: 'easeOut' }}
+            className="relative flex items-center justify-center"
           >
-            {/* Main Floating Image Container */}
-            <motion.div
-              animate={{
-                y: [-15, 15, -15],
-              }}
-              transition={{
-                duration: 5,
-                repeat: Infinity,
-                ease: 'easeInOut',
-              }}
-              className="relative w-full max-w-sm"
-            >
-              {/* Glassmorphism Frame with Gradient Border */}
-              <div className="relative rounded-3xl p-2 bg-gradient-to-br from-white/10 to-transparent border border-white/10 backdrop-blur-lg shadow-2xl overflow-hidden group">
-                {/* Gradient Border Overlay */}
-                <div className="absolute inset-0 rounded-3xl bg-gradient-to-br from-cyan-500/30 via-sky-500/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"></div>
+            {/* Outer glow ring */}
+            <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+              <div className="w-[340px] h-[420px] lg:w-[420px] lg:h-[500px] bg-sky-500/10 rounded-[2rem] blur-2xl" />
+            </div>
 
-                {/* Image with Inner Shadow */}
-                <div className="relative rounded-2xl overflow-hidden bg-slate-800/50">
-                  <img
-                    src="/src/img/cv.jpg"
-                    alt="Truong Nguyen Duc Huy - Portfolio"
-                    className="w-full h-auto object-cover"
-                  />
-                  {/* Inner Shadow & Overlay */}
-                  <div className="absolute inset-0 rounded-2xl shadow-inner shadow-black/30"></div>
-                  <div className="absolute inset-0 bg-gradient-to-tr from-cyan-500/20 via-transparent to-transparent mix-blend-overlay pointer-events-none"></div>
-                </div>
-              </div>
-            </motion.div>
+            {/* Image composition wrapper */}
+            <div className="relative w-[320px] h-[400px] lg:w-[400px] lg:h-[480px] mx-auto">
+              {/* Tilted glassmorphic background frame */}
+              <div className="absolute inset-0 bg-gradient-to-br from-white/10 to-transparent border border-white/10 backdrop-blur-2xl rounded-[2rem] transform rotate-3 scale-105 transition-transform duration-700 hover:rotate-0" />
+
+              {/* Floating image */}
+              <motion.img
+                src="/src/img/cv.jpg"
+                alt="Truong Nguyen Duc Huy - Portfolio"
+                animate={{ y: [-8, 8, -8] }}
+                transition={{
+                  duration: 6,
+                  repeat: Infinity,
+                  ease: 'easeInOut',
+                }}
+                className="absolute inset-0 w-full h-full object-cover rounded-[2rem] shadow-2xl z-10"
+              />
+
+              {/* Subtle gradient overlay on image */}
+              <div className="absolute inset-0 rounded-[2rem] bg-gradient-to-t from-slate-950/40 via-transparent to-transparent z-10 pointer-events-none" />
+
+              {/* ── Floating badge – TOP LEFT (React) ── */}
+              <motion.div
+                animate={{ y: [-10, 10, -10] }}
+                transition={{
+                  duration: 4,
+                  repeat: Infinity,
+                  ease: 'easeInOut',
+                  delay: 0,
+                }}
+                className="absolute -left-12 top-10 bg-white/10 backdrop-blur-md border border-white/20 p-3 rounded-2xl flex items-center gap-2 shadow-xl z-20"
+              >
+                <FaReact className="text-sky-400 text-xl" />
+                <span className="text-xs font-semibold text-slate-200 whitespace-nowrap">
+                  React
+                </span>
+              </motion.div>
+
+              {/* ── Floating badge – BOTTOM RIGHT (Clean Code) ── */}
+              <motion.div
+                animate={{ y: [-10, 10, -10] }}
+                transition={{
+                  duration: 4,
+                  repeat: Infinity,
+                  ease: 'easeInOut',
+                  delay: 1.2,
+                }}
+                className="absolute -right-8 bottom-20 bg-white/10 backdrop-blur-md border border-white/20 p-3 rounded-2xl flex items-center gap-2 shadow-xl z-20"
+              >
+                <Code2 className="text-cyan-400" size={18} />
+                <span className="text-xs font-semibold text-slate-200 whitespace-nowrap">
+                  Clean Code
+                </span>
+              </motion.div>
+            </div>
           </motion.div>
         </div>
       </div>
