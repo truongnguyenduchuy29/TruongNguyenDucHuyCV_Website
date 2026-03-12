@@ -7,6 +7,7 @@ import AIProjects from './components/AIProjects';
 import Experience from './components/Experience';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
+import ScrollToTop from './components/ScrollToTop';
 
 function App() {
   return (
@@ -20,6 +21,7 @@ function App() {
       <Experience />
       <Contact />
       <Footer />
+      <ScrollToTop />
     </div>
   );
 }
