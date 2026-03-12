@@ -1,5 +1,12 @@
 import { motion } from 'framer-motion';
-import { ExternalLink, FolderOpen, ArrowUpRight } from 'lucide-react';
+import {
+  ExternalLink,
+  FolderOpen,
+  ArrowUpRight,
+  Globe,
+  Hotel,
+  Sparkles,
+} from 'lucide-react';
 
 const Projects = () => {
   const projects = [
@@ -9,9 +16,12 @@ const Projects = () => {
       description:
         'Logistics company website providing service information and an industry knowledge blog.',
       gradient: 'from-blue-600 via-blue-500 to-sky-400',
-      accentColor: 'text-blue-400',
-      borderHover: 'hover:border-blue-500/40',
-      glowColor: 'rgba(59,130,246,0.15)',
+      gradientBg: 'bg-gradient-to-br from-blue-600 via-blue-500 to-sky-400',
+      accentColor: 'text-blue-300',
+      accentBorder: 'hover:border-blue-500/40',
+      accentShadow: 'hover:shadow-[0_0_40px_-10px_rgba(59,130,246,0.3)]',
+      glowBg: 'bg-blue-500',
+      Icon: Globe,
       tech: ['HTML', 'CSS', 'JavaScript'],
       techColor: 'bg-blue-500/10 text-blue-300 border-blue-500/20',
       features: [
@@ -27,9 +37,13 @@ const Projects = () => {
       description:
         'Online hotel booking system supporting advanced search and filtering capabilities.',
       gradient: 'from-amber-600 via-orange-500 to-yellow-400',
-      accentColor: 'text-amber-400',
-      borderHover: 'hover:border-amber-500/40',
-      glowColor: 'rgba(245,158,11,0.15)',
+      gradientBg:
+        'bg-gradient-to-br from-amber-600 via-orange-500 to-yellow-400',
+      accentColor: 'text-amber-300',
+      accentBorder: 'hover:border-amber-500/40',
+      accentShadow: 'hover:shadow-[0_0_40px_-10px_rgba(245,158,11,0.3)]',
+      glowBg: 'bg-amber-500',
+      Icon: Hotel,
       tech: ['HTML', 'CSS', 'JavaScript'],
       techColor: 'bg-amber-500/10 text-amber-300 border-amber-500/20',
       features: [
@@ -45,9 +59,12 @@ const Projects = () => {
       description:
         'Online cosmetics store built with modern web technologies and deployed on Netlify.',
       gradient: 'from-pink-600 via-rose-500 to-fuchsia-400',
-      accentColor: 'text-pink-400',
-      borderHover: 'hover:border-pink-500/40',
-      glowColor: 'rgba(236,72,153,0.15)',
+      gradientBg: 'bg-gradient-to-br from-pink-600 via-rose-500 to-fuchsia-400',
+      accentColor: 'text-pink-300',
+      accentBorder: 'hover:border-pink-500/40',
+      accentShadow: 'hover:shadow-[0_0_40px_-10px_rgba(236,72,153,0.3)]',
+      glowBg: 'bg-pink-500',
+      Icon: Sparkles,
       tech: ['React', 'TypeScript', 'Tailwind CSS'],
       techColor: 'bg-pink-500/10 text-pink-300 border-pink-500/20',
       features: [
@@ -118,28 +135,56 @@ const Projects = () => {
               transition={{ duration: 0.65, delay: index * 0.1 }}
               viewport={{ once: true }}
               whileHover={{ y: -8 }}
-              className={`group relative bg-white/[0.03] border border-white/8 backdrop-blur-xl rounded-2xl overflow-hidden flex flex-col transition-all duration-400 ${project.borderHover}`}
+              className={`group relative bg-white/[0.03] border border-white/8 backdrop-blur-xl rounded-2xl overflow-hidden flex flex-col transition-all duration-400 ${project.accentBorder} ${project.accentShadow}`}
             >
-              {/* ── Number Accent ── */}
-              <div
-                className={`absolute top-4 right-5 text-5xl font-black opacity-[0.06] ${project.accentColor} select-none pointer-events-none`}
-              >
-                {project.num}
-              </div>
+              {/* ── Banner ── */}
+              <div className="relative h-44 bg-slate-900 overflow-hidden flex items-center justify-center">
+                {/* dot-grid pattern */}
+                <div
+                  className="absolute inset-0 opacity-[0.15]"
+                  style={{
+                    backgroundImage:
+                      'radial-gradient(circle, #ffffff 1px, transparent 1px)',
+                    backgroundSize: '20px 20px',
+                  }}
+                />
 
-              {/* ── Gradient Banner ── */}
-              <div
-                className={`relative h-40 bg-gradient-to-br ${project.gradient} overflow-hidden`}
-              >
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/20 to-transparent" />
-                <div className="absolute top-3 right-3 w-20 h-20 bg-white/10 rounded-full blur-2xl" />
-                <div className="absolute bottom-3 left-3 w-28 h-28 bg-black/20 rounded-full blur-3xl" />
-                {/* project number on banner */}
-                <span
-                  className={`absolute bottom-3 left-4 text-xs font-bold tracking-widest uppercase opacity-70 ${project.accentColor}`}
-                >
-                  Project {project.num}
-                </span>
+                {/* gradient wash from bottom */}
+                <div
+                  className={`absolute inset-0 ${project.gradientBg} opacity-20`}
+                />
+                <div className="absolute bottom-0 left-0 right-0 h-20 bg-gradient-to-t from-slate-900 to-transparent" />
+
+                {/* large blurred glow circle */}
+                <div
+                  className={`absolute w-40 h-40 ${project.glowBg} rounded-full blur-[60px] opacity-25`}
+                />
+
+                {/* corner rings */}
+                <div
+                  className={`absolute -top-6 -right-6 w-28 h-28 rounded-full border-2 border-white/10`}
+                />
+                <div
+                  className={`absolute -bottom-8 -left-8 w-36 h-36 rounded-full border border-white/5`}
+                />
+
+                {/* center icon + number */}
+                <div className="relative z-10 flex flex-col items-center gap-2">
+                  <motion.div
+                    whileHover={{ scale: 1.15, rotate: 6 }}
+                    transition={{ duration: 0.3 }}
+                    className={`w-14 h-14 rounded-2xl ${project.gradientBg} flex items-center justify-center shadow-lg`}
+                  >
+                    <project.Icon
+                      size={28}
+                      className="text-white"
+                      strokeWidth={1.5}
+                    />
+                  </motion.div>
+                  <span className="text-white/30 text-xs font-bold tracking-[0.2em] uppercase">
+                    Project {project.num}
+                  </span>
+                </div>
               </div>
 
               {/* ── Card Body ── */}
@@ -176,7 +221,7 @@ const Projects = () => {
                       className="flex items-start gap-2 text-sm text-slate-400"
                     >
                       <span
-                        className={`mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0 bg-gradient-to-br ${project.gradient}`}
+                        className={`mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0 ${project.glowBg} opacity-80`}
                       />
                       {f}
                     </li>
@@ -188,7 +233,7 @@ const Projects = () => {
                   href={project.liveUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`mt-auto flex items-center justify-center gap-2 border border-white/10 ${project.borderHover} hover:bg-white/5 text-slate-300 hover:text-white px-4 py-2.5 rounded-xl text-sm font-semibold transition-all duration-300 group/btn`}
+                  className={`mt-auto flex items-center justify-center gap-2 border border-white/10 ${project.accentBorder} hover:bg-white/5 text-slate-300 hover:text-white px-4 py-2.5 rounded-xl text-sm font-semibold transition-all duration-300 group/btn`}
                 >
                   <ExternalLink size={15} />
                   Live Demo

@@ -60,20 +60,10 @@ const Hero = () => {
 
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-slate-950">
-      {/* ── Grid ── */}
-      <div
-        className="absolute inset-0 opacity-20 pointer-events-none"
-        style={{
-          backgroundImage:
-            'linear-gradient(to right,#ffffff0f 1px,transparent 1px),linear-gradient(to bottom,#ffffff0f 1px,transparent 1px)',
-          backgroundSize: '24px 24px',
-        }}
-      />
-
-      {/* ── Background Glowing Orbs ── */}
-      <div className="absolute top-1/2 left-0 -translate-y-1/2 w-[620px] h-[620px] bg-sky-500/15 rounded-full blur-[120px] pointer-events-none" />
-      <div className="absolute top-1/2 right-0 -translate-y-1/2 w-[580px] h-[580px] bg-blue-600/15 rounded-full blur-[120px] pointer-events-none" />
-      <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[400px] h-[300px] bg-cyan-500/10 rounded-full blur-[100px] pointer-events-none" />
+      {/* ── Orbs ── */}
+      <div className="absolute top-0 left-1/4 w-[500px] h-[500px] bg-violet-500/10 rounded-full blur-[120px] pointer-events-none" />
+      <div className="absolute bottom-1/4 right-1/4 w-[400px] h-[400px] bg-sky-500/10 rounded-full blur-[120px] pointer-events-none" />
+      <div className="absolute top-1/2 -right-40 w-80 h-80 bg-cyan-500/10 rounded-full blur-[120px] pointer-events-none" />
 
       {/* ── Main Content ── */}
       <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 relative z-10 py-20 w-full">
