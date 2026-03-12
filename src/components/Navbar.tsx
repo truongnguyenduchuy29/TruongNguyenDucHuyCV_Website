@@ -5,6 +5,7 @@ import { motion } from 'framer-motion';
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState('');
 
   const navLinks = [
     { name: 'About', href: '#about' },
@@ -17,9 +18,35 @@ const Navbar = () => {
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 20);
+      // Reset active khi scroll về hero (trên cùng)
+      const aboutEl = document.getElementById('about');
+      if (aboutEl && window.scrollY < aboutEl.offsetTop - window.innerHeight * 0.4) {
+        setActiveSection('');
+      }
     };
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  useEffect(() => {
+    const sectionIds = navLinks.map((l) => l.href.replace('#', ''));
+    const observers: IntersectionObserver[] = [];
+
+    sectionIds.forEach((id) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      const obs = new IntersectionObserver(
+        ([entry]) => {
+          if (entry.isIntersecting) setActiveSection(id);
+        },
+        { rootMargin: '-40% 0px -55% 0px', threshold: 0 },
+      );
+      obs.observe(el);
+      observers.push(obs);
+    });
+
+    return () => observers.forEach((obs) => obs.disconnect());
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const scrollToSection = (href: string) => {
@@ -42,24 +69,29 @@ const Navbar = () => {
         <div className="flex items-center justify-center h-20">
           <div className="hidden md:block">
             <div className="flex items-baseline space-x-1">
-              {navLinks.map((link, index) => (
-                <motion.button
-                  key={link.name}
-                  onClick={() => scrollToSection(link.href)}
-                  initial={{ opacity: 0, y: -10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: index * 0.05 }}
-                  className="relative px-4 py-2 text-sm font-semibold text-slate-300 hover:text-sky-300 transition-colors group"
-                >
-                  {link.name}
-                  <motion.span
-                    className="absolute bottom-0 left-0 h-0.5 bg-gradient-to-r from-sky-400 to-blue-400"
-                    initial={{ width: 0 }}
-                    whileHover={{ width: '100%' }}
-                    transition={{ duration: 0.3 }}
-                  />
-                </motion.button>
-              ))}
+              {navLinks.map((link, index) => {
+                const isActive = activeSection === link.href.replace('#', '');
+                return (
+                  <motion.button
+                    key={link.name}
+                    onClick={() => scrollToSection(link.href)}
+                    initial={{ opacity: 0, y: -10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: index * 0.05 }}
+                    className={`relative px-4 py-2 text-sm font-semibold transition-colors group ${
+                      isActive ? 'text-sky-300' : 'text-slate-300 hover:text-sky-300'
+                    }`}
+                  >
+                    {link.name}
+                    <motion.span
+                      className="absolute bottom-0 left-0 h-0.5 bg-gradient-to-r from-sky-400 to-blue-400"
+                      animate={{ width: isActive ? '100%' : '0%' }}
+                      whileHover={{ width: '100%' }}
+                      transition={{ duration: 0.3 }}
+                    />
+                  </motion.button>
+                );
+              })}
             </div>
           </div>
 
