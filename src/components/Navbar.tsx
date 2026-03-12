@@ -20,7 +20,10 @@ const Navbar = () => {
       setIsScrolled(window.scrollY > 20);
       // Reset active khi scroll về hero (trên cùng)
       const aboutEl = document.getElementById('about');
-      if (aboutEl && window.scrollY < aboutEl.offsetTop - window.innerHeight * 0.4) {
+      if (
+        aboutEl &&
+        window.scrollY < aboutEl.offsetTop - window.innerHeight * 0.4
+      ) {
         setActiveSection('');
       }
     };
@@ -46,7 +49,7 @@ const Navbar = () => {
     });
 
     return () => observers.forEach((obs) => obs.disconnect());
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const scrollToSection = (href: string) => {
@@ -79,7 +82,9 @@ const Navbar = () => {
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: index * 0.05 }}
                     className={`relative px-4 py-2 text-sm font-semibold transition-colors group ${
-                      isActive ? 'text-sky-300' : 'text-slate-300 hover:text-sky-300'
+                      isActive
+                        ? 'text-sky-300'
+                        : 'text-slate-300 hover:text-sky-300'
                     }`}
                   >
                     {link.name}

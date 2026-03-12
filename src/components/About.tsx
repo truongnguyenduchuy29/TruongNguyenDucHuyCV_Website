@@ -1,14 +1,16 @@
 import { motion } from 'framer-motion';
-import { GraduationCap, Code2, Sparkles, MapPin, User } from 'lucide-react';
+import {
+  GraduationCap,
+  Code2,
+  Sparkles,
+  MapPin,
+  User,
+  MessageCircle,
+} from 'lucide-react';
+import { FaFacebook, FaGithub } from 'react-icons/fa';
+import { SiGmail } from 'react-icons/si';
 
 const About = () => {
-  const stats = [
-    { value: '4+', label: 'Projects' },
-    { value: '2+', label: 'Yrs Coding' },
-    { value: '3+', label: 'Tech Stacks' },
-    { value: '1', label: 'Internship' },
-  ];
-
   const tags = [
     { icon: GraduationCap, text: 'IUH – Information Technology' },
     { icon: Code2, text: 'React · TypeScript · Tailwind' },
@@ -37,22 +39,6 @@ const About = () => {
           <span className="inline-flex items-center gap-2 bg-sky-500/10 border border-sky-500/20 text-sky-400 text-xs font-semibold tracking-widest uppercase px-4 py-1.5 rounded-full">
             <User size={12} /> About Me
           </span>
-        </motion.div>
-
-        {/* ── Heading ── */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.1 }}
-          viewport={{ once: true }}
-          className="text-center mb-14"
-        >
-          <h2 className="text-4xl md:text-5xl lg:text-6xl font-black tracking-tight">
-            <span className="text-slate-50">Who</span>{' '}
-            <span className="bg-clip-text text-transparent bg-gradient-to-r from-sky-400 via-cyan-300 to-sky-400">
-              I Am
-            </span>
-          </h2>
         </motion.div>
 
         {/* ── 2-col Grid ── */}
@@ -112,29 +98,6 @@ const About = () => {
                 </motion.span>
               ))}
             </div>
-
-            {/* stats row */}
-            <motion.div
-              initial={{ opacity: 0, y: 12 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.2 }}
-              viewport={{ once: true }}
-              className="grid grid-cols-4 gap-px bg-white/5 rounded-2xl overflow-hidden border border-white/8"
-            >
-              {stats.map((s, i) => (
-                <div
-                  key={i}
-                  className="flex flex-col items-center justify-center py-5 px-2 bg-slate-950/80 hover:bg-white/[0.03] transition-colors duration-300"
-                >
-                  <span className="text-2xl font-black bg-clip-text text-transparent bg-gradient-to-br from-sky-300 to-cyan-400">
-                    {s.value}
-                  </span>
-                  <span className="text-slate-500 text-[10px] font-medium mt-1 tracking-wide uppercase text-center">
-                    {s.label}
-                  </span>
-                </div>
-              ))}
-            </motion.div>
           </motion.div>
 
           {/* RIGHT: Photo Frame */}
@@ -157,58 +120,47 @@ const About = () => {
                   className="w-[280px] h-[360px] md:w-[320px] md:h-[410px] object-cover rounded-2xl"
                 />
 
-                {/* info bar */}
-                <div className="mt-2 px-3 py-2.5 flex items-center justify-between">
-                  <div>
-                    <p className="text-slate-100 text-sm font-bold leading-tight">
-                      Trương Nguyễn Đức Huy
-                    </p>
-                    <p className="text-sky-400 text-xs mt-0.5">
-                      Frontend Developer
-                    </p>
-                  </div>
-                  <span className="inline-flex items-center gap-1 bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-[10px] font-semibold px-2 py-1 rounded-full">
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                    Available
-                  </span>
+                {/* Social Dock */}
+                <div className="mt-3 flex items-center justify-center gap-2 bg-slate-800/60 border border-slate-600/50 backdrop-blur-xl rounded-2xl px-4 py-2.5 shadow-[0_4px_24px_rgba(0,0,0,0.4)]">
+                  <a
+                    href="mailto:truongnguyenduchuy29@gmail.com"
+                    aria-label="Gmail"
+                    className="flex items-center justify-center w-9 h-9 rounded-xl text-slate-300 hover:text-red-400 hover:bg-red-500/10 hover:-translate-y-0.5 transition-all duration-200 text-lg"
+                  >
+                    <SiGmail />
+                  </a>
+                  <span className="w-px h-5 bg-slate-600/60" />
+                  <a
+                    href="https://zalo.me/0334023662"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Zalo"
+                    className="flex items-center justify-center w-9 h-9 rounded-xl text-slate-300 hover:text-blue-400 hover:bg-blue-500/10 hover:-translate-y-0.5 transition-all duration-200"
+                  >
+                    <MessageCircle size={18} />
+                  </a>
+                  <span className="w-px h-5 bg-slate-600/60" />
+                  <a
+                    href="https://www.facebook.com/duchuy2909"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Facebook"
+                    className="flex items-center justify-center w-9 h-9 rounded-xl text-slate-300 hover:text-blue-500 hover:bg-blue-500/10 hover:-translate-y-0.5 transition-all duration-200 text-lg"
+                  >
+                    <FaFacebook />
+                  </a>
+                  <span className="w-px h-5 bg-slate-600/60" />
+                  <a
+                    href="https://github.com/truongnguyenduchuy29"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="GitHub"
+                    className="flex items-center justify-center w-9 h-9 rounded-xl text-slate-300 hover:text-white hover:bg-white/10 hover:-translate-y-0.5 transition-all duration-200 text-lg"
+                  >
+                    <FaGithub />
+                  </a>
                 </div>
               </div>
-
-              {/* badge top-right */}
-              <motion.div
-                initial={{ opacity: 0, scale: 0.8 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                viewport={{ once: true }}
-                animate={{ y: [-4, 4, -4] }}
-                transition={{
-                  delay: 0.5,
-                  duration: 3,
-                  repeat: Infinity,
-                  ease: 'easeInOut',
-                }}
-                className="absolute -top-4 -right-4 bg-slate-800/90 border border-sky-500/30 backdrop-blur-xl rounded-2xl px-3 py-2 shadow-lg"
-              >
-                <p className="text-sky-300 text-xs font-bold">React · TS</p>
-                <p className="text-slate-400 text-[10px]">Frontend Stack</p>
-              </motion.div>
-
-              {/* badge bottom-left */}
-              <motion.div
-                initial={{ opacity: 0, scale: 0.8 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                viewport={{ once: true }}
-                animate={{ y: [4, -4, 4] }}
-                transition={{
-                  delay: 0.65,
-                  duration: 3,
-                  repeat: Infinity,
-                  ease: 'easeInOut',
-                }}
-                className="absolute -bottom-4 -left-4 bg-slate-800/90 border border-violet-500/30 backdrop-blur-xl rounded-2xl px-3 py-2 shadow-lg"
-              >
-                <p className="text-violet-300 text-xs font-bold">AI Tools</p>
-                <p className="text-slate-400 text-[10px]">& Automation</p>
-              </motion.div>
             </div>
           </motion.div>
         </div>
