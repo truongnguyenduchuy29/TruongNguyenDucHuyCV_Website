@@ -1,9 +1,8 @@
 import { motion } from 'framer-motion';
-import { Heart } from 'lucide-react';
 
 const Footer = () => {
   return (
-    <footer className="bg-slate-900 py-8 border-t border-slate-800">
+    <footer className="bg-slate-950 py-8 border-t border-white/8">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 20 }}

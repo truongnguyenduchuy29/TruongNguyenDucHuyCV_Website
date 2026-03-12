@@ -203,7 +203,10 @@ const AIProjects = () => {
                           <div className="relative">
                             <div className="absolute inset-0 bg-gradient-to-r from-violet-500 to-fuchsia-500 rounded-full blur-lg opacity-50 scale-125" />
                             <div className="relative w-14 h-14 bg-white/20 backdrop-blur-md rounded-full flex items-center justify-center border border-white/30">
-                              <Play size={22} className="text-white fill-white ml-1" />
+                              <Play
+                                size={22}
+                                className="text-white fill-white ml-1"
+                              />
                             </div>
                           </div>
                         </div>

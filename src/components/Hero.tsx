@@ -151,6 +151,10 @@ const Hero = () => {
             </motion.button>
 
             {/* Availability badge */}
+            <span className="inline-flex items-center gap-1.5 text-xs text-slate-400 font-medium">
+              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+              Available for work
+            </span>
           </motion.div>
         </motion.div>
       </div>

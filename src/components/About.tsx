@@ -41,6 +41,22 @@ const About = () => {
           </span>
         </motion.div>
 
+        {/* ── Heading ── */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, delay: 0.1 }}
+          viewport={{ once: true }}
+          className="text-center mb-14"
+        >
+          <h2 className="text-4xl md:text-5xl lg:text-6xl font-black tracking-tight">
+            <span className="text-slate-50">Who</span>{' '}
+            <span className="bg-clip-text text-transparent bg-gradient-to-r from-sky-400 via-cyan-300 to-sky-400">
+              I Am
+            </span>
+          </h2>
+        </motion.div>
+
         {/* ── 2-col Grid ── */}
         <div className="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
           {/* LEFT: Text + Tags + Stats */}
