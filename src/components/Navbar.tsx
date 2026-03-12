@@ -12,7 +12,6 @@ const Navbar = () => {
     { name: 'Projects', href: '#projects' },
     { name: 'AI Work', href: '#ai-work' },
     { name: 'Experience', href: '#experience' },
-    { name: 'Contact', href: '#contact' },
   ];
 
   useEffect(() => {
@@ -79,7 +78,10 @@ const Navbar = () => {
 
       <motion.div
         initial={{ opacity: 0, height: 0 }}
-        animate={{ opacity: isMobileMenuOpen ? 1 : 0, height: isMobileMenuOpen ? 'auto' : 0 }}
+        animate={{
+          opacity: isMobileMenuOpen ? 1 : 0,
+          height: isMobileMenuOpen ? 'auto' : 0,
+        }}
         transition={{ duration: 0.3 }}
         className="md:hidden overflow-hidden bg-slate-950/50 backdrop-blur-xl border-b border-sky-500/10"
       >
@@ -89,7 +91,10 @@ const Navbar = () => {
               key={link.name}
               onClick={() => scrollToSection(link.href)}
               initial={{ opacity: 0, x: -20 }}
-              animate={{ opacity: isMobileMenuOpen ? 1 : 0, x: isMobileMenuOpen ? 0 : -20 }}
+              animate={{
+                opacity: isMobileMenuOpen ? 1 : 0,
+                x: isMobileMenuOpen ? 0 : -20,
+              }}
               transition={{ delay: index * 0.05 }}
               className="text-slate-300 hover:text-sky-400 block px-3 py-2 text-base font-medium w-full text-left transition-colors"
             >
